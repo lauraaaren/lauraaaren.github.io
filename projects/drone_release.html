@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airborne Drone Release System</title>
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<div class="container">
+<a class="back" href="../index.html">← Back to Home</a>
+
+<section class="hero">
+<h1>Airborne Drone Release System</h1>
+<p class="subtitle">Mechanical Design for High-Speed Racing Drone Deployment</p>
+<img src="../images/cuad/EntireDrone.jpg" alt="Assembled transport drone in the lab">
+<p class="summary">
+Designed and built a lightweight transport drone capable of carrying and safely releasing a high-speed racing quadcopter in mid-air.
+</p>
+</section>
+
+<div class="grid">
+<div class="card">
+<h3>Project Overview</h3>
+<p><b>Role:</b> Mechanical Designer</p>
+<p><b>Duration:</b> Spring 2025</p>
+<p><b>Organization:</b> Cornell University Autonomous Drone Team (CUAD)</p>
+</div>
+<div class="card metrics">
+<h3>Project Metrics</h3>
+<p>Propeller Size: 16 in</p>
+<p>Thrust-to-Weight Ratio: 3:1</p>
+<p>Release Servos: 4</p>
+<p>Frame: Carbon Fiber + 3D Printed Parts</p>
+<p>Software: Onshape / Fusion 360 / SolidWorks / Arduino IDE</p>
+</div>
+</div>
+
+<section class="section">
+<h2>01 — Defining the Problem</h2>
+<p>During my time with the Cornell University Autonomous Drone Team (CUAD), our semester-long challenge was to recreate the Guinness World Record attempt for the fastest quadcopter. Instead of launching from the ground, our team designed a transport drone capable of carrying the racing drone to altitude before safely releasing it in a nose-down orientation.</p>
+<img src="../images/cuad/greasy_overview.png" alt="Transport drone and racing drone assembly in Onshape">
+</section>
+
+<section class="section">
+<h2>02 — System Design</h2>
+<p>I estimated the total vehicle mass, calculated the required thrust, selected an approximate 3:1 thrust-to-weight ratio, chose 16-inch propellers, and matched motors using thrust curves. The airframe combines carbon fiber plates, carbon fiber tubes, and custom 3D-printed connectors.</p>
+<img src="../images/cuad/greasy_frame.png" alt="Transport drone frame CAD">
+</section>
+
+<section class="section">
+<h2>03 — Drop-Release Mechanism</h2>
+<p>The central engineering challenge was designing a reliable aerial release mechanism. I adopted a Scotch Yoke mechanism to convert servo rotation into linear motion, driving four synchronized sliding gates that securely held and simultaneously released the racing drone.</p>
+<img src="../images/cuad/ReleaseMechanism.jpg" alt="Drop-release mechanism CAD"><img src="../images/cuad/release_mech.png" alt="Release mechanism detail">
+</section>
+
+<section class="section">
+<h2>04 — Prototype Development</h2>
+<p>Early prototypes relied heavily on 3D-printed structural components and experienced failures under load. By replacing primary load-bearing members with carbon fiber tubes and plates while retaining printed connectors, the structure became significantly stronger and easier to iterate.</p>
+<img src="../images/cuad/ReleaseMechOnDrone.jpg" alt="Release mechanism prototype mounted on the drone"><p>Full design iteration log: <a href="../files/cuad/ReleaseMechanismEvolution.pdf" target="_blank"><b>Release Mechanism Evolution (PDF) →</b></a></p>
+</section>
+
+<section class="section">
+<h2>05 — Ground Testing</h2>
+<p>Ground testing focused on validating structural integrity, servo synchronization, and repeatable release performance. Multiple design iterations improved alignment, durability, and release consistency.</p>
+</section>
+
+<section class="section reflection">
+<h2>06 — Reflection</h2>
+<p>This project fundamentally changed the way I approach mechanical design. I learned to design around load paths and material properties rather than relying solely on CAD geometry and large 3D-printed components. Iterative prototyping, testing, and refinement ultimately produced a more reliable engineering solution.</p>
+</section>
+
+<div class="next">
+<a href="../index.html#projects">← All Projects</a>
+</div>
+
+</div>
+</body>
+</html>

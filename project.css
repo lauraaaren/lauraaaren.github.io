@@ -1,0 +1,24 @@
+/* project.css */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;color:#111;background:#fff;line-height:1.7}
+.container{max-width:1100px;margin:auto;padding:40px 24px}
+a{color:#111;text-decoration:none}
+.back{margin-bottom:30px;display:inline-block}
+.hero h1{font-size:52px}
+.subtitle{font-size:22px;color:#555;margin:8px 0 24px}
+.hero img{width:100%;max-height:600px;object-fit:contain;background:#f3f3f3;border-radius:10px;margin:20px 0 30px}
+.summary{font-size:20px;max-width:850px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin:50px 0}
+.card{border-top:2px solid #111;padding-top:15px}
+.card h3{margin-bottom:12px}
+.metrics p{margin:6px 0}
+.section{margin:90px 0}
+.section h2{font-size:34px;margin-bottom:20px}
+.section img{width:100%;max-height:560px;object-fit:contain;margin:20px 0;border-radius:8px;background:#f3f3f3}
+.placeholder{height:420px;border:2px dashed #bbb;display:flex;align-items:center;justify-content:center;color:#777}
+.reflection{background:#f5f5f5;padding:30px;border-radius:8px}
+.next{border-top:1px solid #ddd;padding:40px 0;margin-top:80px}
+@media(max-width:900px){
+.hero h1{font-size:38px}
+.grid{grid-template-columns:1fr}
+}
