@@ -448,3 +448,11 @@ footer{
 
     nav a{ margin-left:18px; }
 }
+
+.hero-sub{
+    font-size:18px;
+    line-height:1.6;
+    color:#555;
+    margin-top:22px;
+    max-width:460px;
+}

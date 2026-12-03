@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WuDi: Wearable Dexterous Interface | Laura Ren</title>
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<div class="container">
+<a class="back" href="../index.html">← Back to Home</a>
+
+<section class="hero">
+<h1>WuDi: Wearable, Unified Dexterous Interface</h1>
+<p class="subtitle">A shared wearable exoskeleton that transmits human finger motion to passive robotic hands</p>
+<img src="../images/wudi/figure-1000.webp" alt="The three components of WuDi for WUJI Hand v1 (left) and LEAP Hand (right): exoskeleton, linkage, and passive hand">
+<p class="summary">
+WuDi is a wearable interface for collecting dexterous manipulation data. One sensorized exoskeleton connects
+through embodiment-specific linkages to interchangeable passive replicas of different robot hands. I co-designed
+and assembled its mechanical structure, and I'm a co-author on the paper.
+</p>
+</section>
+
+<div class="grid">
+<div class="card">
+<h3>Project Overview</h3>
+<p><b>Role:</b> Mechanical design &amp; assembly, co-author</p>
+<p><b>Lab:</b> EmPRISE Lab, Cornell University</p>
+<p><b>Mentor:</b> Shengmiao Samuel Jin (PhD)</p>
+<p><b>Tools:</b> SolidWorks · 3D Printing · Linkage Design</p>
+</div>
+<div class="card metrics">
+<h3>Publication</h3>
+<p><i>From Hand to Hand: A Shared Wearable Interface and Functional Benchmark for Dexterous Manipulation</i></p>
+<p>Qiandao Liu*, Shengmiao Samuel Jin*, <b>Laura Ren</b>, Tapomayukh Bhattacharjee</p>
+<p>Workshop on Dexterous Manipulation, CoRL 2026</p>
+<p class="links-row">
+<a href="https://emprise.cs.cornell.edu/wudi/" target="_blank"><b>Project Page →</b></a>
+<a href="https://emprise.cs.cornell.edu/wudi/WUDI_workshop.pdf" target="_blank"><b>Paper (PDF) →</b></a>
+<a href="https://emprise.cs.cornell.edu/wudi/WUDI_poster.pdf" target="_blank"><b>Poster →</b></a>
+</p>
+</div>
+</div>
+
+<section class="section">
+<h2>01 — The Challenge</h2>
+<p>Without placing sensors on a passive robotic hand, determining its joint motion from a wearable linkage requires
+understanding exactly how the mechanism transmits movement. WuDi uses a single exoskeleton with 16 rotary
+encoders and a mechanism model that maps those readings onto the joints of each target robot hand. Each target
+hand, WUJI Hand v1 or LEAP Hand, gets an encoder-free passive replica.</p>
+<img src="../images/wudi/fig1_overview-1200.webp" alt="Overview of WuDi: shared sensorized exoskeleton, passive-hand assembly, data collection, autonomous execution, and the OTHER tasks">
+</section>
+
+<section class="section">
+<h2>02 — Exoskeleton Design</h2>
+<p>I modeled and refined the finger and palm components in SolidWorks, 3D-printed them, and assembled the prototypes.
+One key early decision was where to mount the rotary encoders. Placing them beside the finger joints would take up
+space between neighboring knuckles. Leaving enough clearance for the wearer to bring their fingers together
+would then have forced the finger shells to be too thin. Instead, we positioned the encoders and linkages
+<b>above</b> the fingers, preserving full adduction clearance without compromising sidewall strength.</p>
+<img src="../images/wudi/exoskeleton_encoders-1200.webp" alt="Exoskeleton finger mechanism (left) and thumb mechanism (right), with joint encoders highlighted in blue">
+</section>
+
+<section class="section">
+<h2>03 — Coupling to Passive Hands</h2>
+<p>On each non-thumb finger, two four-bar linkages in series transmit motion to the knuckle (MCP) and middle (PIP)
+joints of the passive hand. Because a passive finger could sit at an angle relative to the wearer's finger,
+bending the wearer's finger could also push the passive finger sideways. That off-axis shift decoupled the
+encoder readings from the replica's actual joint angles. Modeling the linkage geometry in three dimensions
+allowed our team to reconstruct the passive hand's motion. On LEAP Hand, the reconstruction errors were
+1.34°–4.20° MAE, validated against motion capture.</p>
+<img src="../images/wudi/linkage_fourbar.webp" alt="Two serial four-bar linkage systems: the first (MCP) in green, the second in blue, and the MCP abduction/adduction axis in pink">
+</section>
+
+<section class="section">
+<h2>04 — Results</h2>
+<p>The hardware made a cross-hand benchmark possible. OTHER is an eight-task benchmark inspired by occupational
+therapy. Using LEAP Hand, an expert operator completed 3.62–7.71× more successful tasks per five-minute window
+than with vision-based teleoperation. Policies trained on 70 demonstrations per task-hand pair reached 15%–80%
+success across three tasks.</p>
+<img src="../images/wudi/fig_other_tasks_from_overview-1200.webp" alt="Eight OTHER tasks performed bare-handed and with WuDi">
+</section>
+
+<section class="section reflection">
+<h2>05 — Reflection</h2>
+<p>One result still shapes what I want to study. An expert could complete the lid manipulation task with the LEAP
+configuration, yet in 16 of the learned policy's 17 failed trials, the robot's fingers closed too far and ejected
+the lid. This made me curious about how a hand's geometry and compliance affect its tolerance to errors in commanded
+motion, and how those properties could be designed to help maintain contact. Working on WuDi pushed me toward building
+mechanisms whose physical properties simplify control and support the task itself.</p>
+</section>
+
+<div class="next">
+<a href="drone_release.html">Next Project → Airborne Drone Release System</a>
+</div>
+
+</div>
+</body>
+</html>
