@@ -456,3 +456,5 @@ footer{
     margin-top:22px;
     max-width:460px;
 }
+
+.hero-image img{ border-radius:12px; }
