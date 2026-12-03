@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haptic Compound Bow | Laura Ren</title>
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<div class="container">
+<a class="back" href="../index.html">← Back to Home</a>
+
+<section class="hero">
+<h1>Haptic Compound Bow</h1>
+<p class="subtitle">Motorized force feedback that recreates the feel of drawing and aiming a bow</p>
+<img src="../images/hapticbow/bow_prototype.jpg" alt="Haptic compound bow prototype with capstan drive at the top of the bow limb and a motorized aiming base">
+<p class="summary">
+Our haptic bow is an interactive archery game that uses motorized force feedback to simulate the feeling of
+pulling back and aiming a real bowstring. Players aim and shoot at virtual targets while experiencing different
+levels of resistance, using haptics to make the game more realistic and immersive.
+</p>
+</section>
+
+<div class="grid">
+<div class="card">
+<h3>Project Overview</h3>
+<p><b>Course:</b> Design of Haptic Systems, Cornell University</p>
+<p><b>Type:</b> Team project, built from scratch</p>
+<p><b>Tools:</b> Fusion 360 · 3D Printing · Hapkit · Arduino</p>
+</div>
+<div class="card metrics">
+<h3>Key Features</h3>
+<p>Capstan drives for low-backlash force transmission</p>
+<p>Force rendering of the bowstring's draw resistance</p>
+<p>Motorized pitch and yaw axes for aiming</p>
+<p>Virtual archery game with live draw feedback</p>
+</div>
+</div>
+
+<section class="section">
+<h2>01 — Mechanical Design</h2>
+<p>We designed the bow and its aiming base in Fusion 360. The base has separate yaw and pitch drives, each with
+its own Hapkit mount and motor pulley, so the player can rotate the bow side to side and tilt it up and down.
+A capstan drive at the top of the bow limb couples the bowstring to a motor, so the system can push back as
+the string is drawn.</p>
+<img src="../images/hapticbow/bow_cad.jpg" alt="Fusion 360 CAD of the haptic bow handle, pitch sector, and yaw base">
+</section>
+
+<section class="section">
+<h2>02 — Force Rendering &amp; Game</h2>
+<p>As the player pulls the string back, the motor renders the resistance of a real draw, and the game shows the
+draw strength and resulting arrow speed in real time. Integrating the mechanism, actuation, and software showed
+me how mechanical design and actuation together shape a person's interaction with a device.</p>
+<img src="../images/hapticbow/bow_game.jpg" alt="Archery game interface showing a target, draw meter at full draw, and score">
+</section>
+
+<div class="next">
+<a href="wudi.html">Next Project → WuDi: Wearable Dexterous Interface</a>
+</div>
+
+</div>
+</body>
+</html>
