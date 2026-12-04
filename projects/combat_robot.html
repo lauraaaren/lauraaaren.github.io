@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arduino Combat Robot | Laura Ren</title>
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<div class="container">
+<a class="back" href="../index.html">← Back to Home</a>
+
+<section class="hero">
+<h1>Roachie: Arduino Combat Robot</h1>
+<p class="subtitle">An autonomous robot that collects cubes and "punches" opponents, built for the MAE 3780 robot competition</p>
+<img src="../images/combatrobot/roachie_arena.jpg" alt="Roachie (left), with ultrasonic sensor and acrylic arms, facing an opponent robot at the edge of the competition arena">
+<p class="summary">
+Roachie is a fully autonomous robot built by a team of three for Cornell's Mechatronics robot competition. It
+navigates the arena with a color sensor, collects cubes in an acrylic storage chamber, and uses an ultrasonic
+sensor to detect nearby opponents and swing an extended acrylic arm into them.
+</p>
+</section>
+
+<div class="grid">
+<div class="card">
+<h3>Project Overview</h3>
+<p><b>Course:</b> MAE 3780 Mechatronics, Cornell University</p>
+<p><b>Team:</b> 3 students</p>
+<p><b>Tools:</b> Arduino (register-level C) · Fusion 360 · 3D Printing · Acrylic fabrication</p>
+</div>
+<div class="card metrics">
+<h3>Hardware</h3>
+<p>Arduino Uno with two L9110 motor drivers</p>
+<p>Two driven wheels + nylon ball caster</p>
+<p>TCS3200 color sensor for field navigation</p>
+<p>Ultrasonic sensor for opponent detection</p>
+<p>Acrylic cube chamber &amp; 3D-printed brackets</p>
+</div>
+</div>
+
+<section class="section">
+<h2>01 — Mechanical Design</h2>
+<p>Two rear wheels drive the robot, and a nylon ball at the front keeps it balanced. An acrylic back panel and two
+side walls, joined with 3D-printed L-shaped connectors, form a chamber that holds collected cubes. We extended the
+side walls with additional acrylic to make "arms" for a punch: when Roachie meets an opponent, it turns sharply
+so the arm slaps into the other robot, either knocking it away or hooking it to win a pushing match. To mount the
+acrylic accurately, we printed the chassis' back-panel profile on paper and used it as a drilling template.</p>
+</section>
+
+<section class="section">
+<h2>02 — Sensing &amp; Control</h2>
+<p>All control code is written at the register level in C. The color sensor's output frequency is measured
+with a pin-change interrupt and Timer1, and the ultrasonic echo is timed with Timer2 while counting overflows.
+At the start, the robot reads its side's color to set the target color. It then turns, drives until it finds
+the target color, aligns with the center of the field, and sweeps forward to collect cubes. If the ultrasonic
+sensor detects an object within 13.5&nbsp;cm, the robot executes the punch, and when it sees the black border it
+backs up and turns away.</p>
+</section>
+
+<section class="section">
+<h2>03 — Competition Results</h2>
+<p>The punch was our biggest success. The ultrasonic sensor reliably triggered it in matches, and it pushed
+opposing robots away, at one point tipping one over and pushing robots off the field. The cube chamber kept
+collected cubes secure throughout matches.</p>
+</section>
+
+<section class="section reflection">
+<h2>04 — Reflection</h2>
+<p>Competition exposed real weaknesses. The thin rubber-band wheels and three-point contact gave little grip when
+we were pushed from the side. A delay in the border response sometimes let stored cubes slide out of the field,
+and near the edge the robot could get stuck switching back and forth. If we redesigned it, I would build a custom
+acrylic and 3D-printed chassis raised one cube-height off the ground, with four wheels on the sides. That would
+improve traction and free the entire middle of the robot for cube storage. The biggest lesson was to plan
+realistically and test early: the gyro and actuated arms we originally planned didn't make it into the final
+robot.</p>
+</section>
+
+<div class="next">
+<a href="../index.html#projects">← All Projects</a>
+</div>
+
+</div>
+</body>
+</html>
