@@ -32,3 +32,9 @@ a{color:#111;text-decoration:none}
 .mini img{aspect-ratio:4/3;height:auto;object-fit:contain;background:#fff;border:1px solid #e5e5e5;margin:0 0 10px;max-height:none}
 .mini h4{font-size:16px;margin-bottom:4px}
 .mini p{font-size:14px;line-height:1.5;color:#555}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:10px}
+.feature figure{margin:0}
+.feature img{margin:0 0 8px;border-radius:8px;background:#fff;border:1px solid #e5e5e5}
+.feature figcaption,.feature + figcaption{font-size:14px;color:#777}
+.feature p{margin-bottom:14px}
+@media(max-width:900px){.feature{grid-template-columns:1fr}}
