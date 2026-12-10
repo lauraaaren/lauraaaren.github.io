@@ -393,6 +393,8 @@ button, .button{
 
 .project-image img{ border-radius:8px; background:#f3f3f3; }
 
+.project-image img.fill{ object-fit:cover; background:#fff; }
+
 .meta{
     font-size:14px !important;
     color:#777;
