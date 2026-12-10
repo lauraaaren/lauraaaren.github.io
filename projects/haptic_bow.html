@@ -13,7 +13,7 @@
 <section class="hero">
 <h1>Haptic Compound Bow</h1>
 <p class="subtitle">Motorized force feedback that recreates the feel of drawing and aiming a bow</p>
-<img src="../images/hapticbow/bow_prototype.jpg" alt="Haptic compound bow prototype with capstan drive at the top of the bow limb and a motorized aiming base">
+<video class="media" src="../images/hapticbow/bow_loop.mp4" poster="../images/hapticbow/bow_loop_poster.jpg" autoplay muted loop playsinline aria-label="A player draws and releases the haptic bow while the archery game runs on a laptop"></video>
 <p class="summary">
 Our haptic bow is an interactive archery game that uses motorized force feedback to simulate the feeling of
 pulling back and aiming a real bowstring. Players aim and shoot at virtual targets while experiencing different
@@ -47,7 +47,29 @@ the string is drawn.</p>
 </section>
 
 <section class="section">
-<h2>02 — Force Rendering &amp; Game</h2>
+<h2>02 — Demo</h2>
+<p>Three trials in one take: a fixed target, a moving target without haptic cues, and a moving target with haptic
+cues. Jump straight to a trial below.</p>
+<video class="media" id="demo" src="../images/hapticbow/bow_demo.mp4" poster="../images/hapticbow/bow_demo_poster.jpg" controls preload="metadata" playsinline></video>
+<div class="chapters">
+<button data-t="0">1 · Fixed target <span>0:00</span></button>
+<button data-t="18">2 · Moving target, no haptic cue <span>0:18</span></button>
+<button data-t="57" class="star">3 · Moving target, with haptic cue <span>0:57</span></button>
+</div>
+<script>
+(function(){
+  var v=document.getElementById('demo'), b=[].slice.call(document.querySelectorAll('.chapters button'));
+  b.forEach(function(x){x.addEventListener('click',function(){v.currentTime=+x.dataset.t;v.play();});});
+  v.addEventListener('timeupdate',function(){
+    var i=0; b.forEach(function(x,k){if(v.currentTime>=+x.dataset.t)i=k;});
+    b.forEach(function(x,k){x.classList.toggle('on',k===i&&v.currentTime>0);});
+  });
+})();
+</script>
+</section>
+
+<section class="section">
+<h2>03 — Force Rendering &amp; Game</h2>
 <p>As the player pulls the string back, the motor renders the resistance of a real draw, and the game shows the
 draw strength and resulting arrow speed in real time. Integrating the mechanism, actuation, and software showed
 me how mechanical design and actuation together shape a person's interaction with a device.</p>
