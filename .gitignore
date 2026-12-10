@@ -1,0 +1,3 @@
+# Raw video recordings are too large for GitHub; commit compressed .mp4 versions instead
+*.MOV
+*.mov
