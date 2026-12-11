@@ -460,3 +460,7 @@ footer{
 }
 
 .hero-image img{ border-radius:12px; }
+
+/* ---------- RESUME BUTTON ---------- */
+nav a.resume-btn{border:1.5px solid #111;border-radius:999px;padding:7px 18px;font-weight:600;transition:background .2s,color .2s}
+nav a.resume-btn:hover{background:#111;color:#fff}

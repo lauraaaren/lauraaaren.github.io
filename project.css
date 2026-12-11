@@ -53,3 +53,8 @@ video.media{display:block;width:100%;max-height:600px;background:#000;border-rad
 .chapters button.star{border-color:#111;font-weight:600}
 .chapters button:hover,.chapters button.on{background:#111;color:#fff;border-color:#111}
 .chapters button:hover span,.chapters button.on span{color:#bbb}
+.topnav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:28px;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid #eee;padding:14px 0;margin:-14px 0 30px;font-size:15px}
+.topnav a:hover{text-decoration:underline}
+.topnav .resume-btn{margin-left:auto;border:1.5px solid #111;border-radius:999px;padding:5px 16px;font-weight:600}
+.topnav .resume-btn:hover{background:#111;color:#fff;text-decoration:none}
+@media(max-width:600px){.topnav{gap:16px;font-size:14px}}
