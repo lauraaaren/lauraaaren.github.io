@@ -58,3 +58,6 @@ video.media{display:block;width:100%;max-height:600px;background:#000;border-rad
 .topnav .resume-btn{margin-left:auto;border:1.5px solid #111;border-radius:999px;padding:5px 16px;font-weight:600}
 .topnav .resume-btn:hover{background:#111;color:#fff;text-decoration:none}
 @media(max-width:600px){.topnav{gap:16px;font-size:14px}}
+.pair.mixed{grid-template-columns:1.78fr .75fr}
+.pair.mixed img{aspect-ratio:auto}
+@media(max-width:700px){.pair.mixed{grid-template-columns:1fr}}
