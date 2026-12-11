@@ -80,6 +80,20 @@ me how mechanical design and actuation together shape a person's interaction wit
 <img src="../images/hapticbow/bow_game.jpg" alt="Archery game interface showing a target, draw meter at full draw, and score">
 </section>
 
+<section class="section reflection">
+<h2>04 — Reflection</h2>
+<p>Choosing the yaw motor took us three tries, because it had to do two things at once: the grip had to turn
+easily when the player aimed on their own, and the motor still had to deliver a directional cue the player could
+feel through the grip. We started with the RF-370, but in our setup it was too weak to produce noticeable aiming
+feedback. We switched to the DYNAMIXEL XL430-W250-T for more torque, but its baseline resistance was too high.
+When players turned the grip, the cable slid over the motor pulley instead of turning it, because back-driving
+the motor through the capstan took more force than the cable could transmit without slipping. We finally settled
+on the DYNAMIXEL XC330-M288-T, which in our prototype let players turn the grip comfortably while still applying
+enough torque for them to feel a directional nudge. Testing the assembled mechanism taught me to evaluate an
+actuator from both sides. I had first focused on whether the motor could move the grip, but I also needed to
+test how easily the player could move it when no cue was being applied.</p>
+</section>
+
 <div class="next">
 <a href="praxis_fixtures.html">Next Project → Custom Fixtures &amp; Mounts</a>
 </div>
