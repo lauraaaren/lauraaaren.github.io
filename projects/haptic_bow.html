@@ -42,7 +42,19 @@ levels of resistance, using haptics to make the game more realistic and immersiv
 </div>
 
 <section class="section">
-<h2>01 — Mechanical Design</h2>
+<h2>01 — Research Purpose</h2>
+<p>We designed a user study to see whether small directional nudges through the bow grip help players land shots
+closer to the center of a target in Unity. Players aim at both stationary and moving targets under three
+conditions: no guidance, guidance that can activate at 5° of aiming error, and guidance that can activate at 1°.
+We keep bowstring resistance and virtual draw constant so we can focus on the effect of the cues.</p>
+<p>We also want to understand how that guidance feels. After each round, players rate how easy it was to aim, how
+much control they felt over the bow, and how much physical effort it took. Comparing those ratings with shot
+accuracy lets us ask whether cues that help players aim also feel intuitive, and whether cueing smaller errors
+helps or starts to interrupt movements players are already making.</p>
+</section>
+
+<section class="section">
+<h2>02 — Mechanical Design</h2>
 <p>We designed the bow and its aiming base in Fusion 360. The base has separate yaw and pitch drives, each with
 its own Hapkit mount and motor pulley, so the player can rotate the bow side to side and tilt it up and down.
 A capstan drive at the top of the bow limb couples the bowstring to a motor, so the system can push back as
@@ -51,7 +63,7 @@ the string is drawn.</p>
 </section>
 
 <section class="section">
-<h2>02 — Demo</h2>
+<h2>03 — Demo</h2>
 <p>Three trials in one take: a fixed target, a moving target without haptic cues, and a moving target with haptic
 cues. Jump straight to a trial below.</p>
 <video class="media" id="demo" src="../images/hapticbow/bow_demo.mp4" poster="../images/hapticbow/bow_demo_poster.jpg" controls preload="metadata" playsinline></video>
@@ -73,7 +85,7 @@ cues. Jump straight to a trial below.</p>
 </section>
 
 <section class="section">
-<h2>03 — Force Rendering &amp; Game</h2>
+<h2>04 — Force Rendering &amp; Game</h2>
 <p>As the player pulls the string back, the motor renders the resistance of a real draw, and the game shows the
 draw strength and resulting arrow speed in real time. Integrating the mechanism, actuation, and software showed
 me how mechanical design and actuation together shape a person's interaction with a device.</p>
@@ -81,7 +93,7 @@ me how mechanical design and actuation together shape a person's interaction wit
 </section>
 
 <section class="section reflection">
-<h2>04 — Reflection</h2>
+<h2>05 — Reflection</h2>
 <p>Choosing the yaw motor took us three tries, because it had to do two things at once: the grip had to turn
 easily when the player aimed on their own, and the motor still had to deliver a directional cue the player could
 feel through the grip. We started with the RF-370, but in our setup it was too weak to produce noticeable aiming
