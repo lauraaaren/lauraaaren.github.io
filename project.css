@@ -61,3 +61,5 @@ video.media{display:block;width:100%;max-height:600px;background:#000;border-rad
 .pair.mixed{grid-template-columns:1.78fr .75fr}
 .pair.mixed img{aspect-ratio:auto}
 @media(max-width:700px){.pair.mixed{grid-template-columns:1fr}}
+.pair.two{grid-template-columns:repeat(2,1fr)}
+@media(max-width:600px){.pair.two{grid-template-columns:1fr}}
