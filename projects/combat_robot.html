@@ -46,39 +46,25 @@ sensor to detect nearby opponents and swing an extended acrylic arm into them.
 </div>
 
 <section class="section">
-<h2>01 — Strategy &amp; Design Process</h2>
+<h2>01 — Strategy &amp; Design</h2>
 <div class="pair cad spec">
 <figure><img src="../images/combatrobot/roachie_photo.jpg" alt="Roachie on a windowsill: ultrasonic sensor and Arduino on top, acrylic side arms extended"></figure>
 <div>
 <p>We started by brainstorming widely: a ramp on the front that an opponent would drive onto and get stuck on while we kept collecting cubes, and a forklift-style arm that would carry the opponent out of the field.</p>
 <p>Our agreed design had a cube-collection casing, four wheels with a drivetrain, two servo-actuated arms at the front, and a gyro to track the robot's position and orientation. As the deadline approached we simplified it. The final robot dropped the actuated arms (and their servos) and the gyro, and used two driven wheels instead of four, with the "punch" done by turning the whole robot instead.</p>
+<p>The final robot is driven by two rear wheels, with a nylon ball at the front for balance. An acrylic back panel and two side walls form a chamber that holds collected cubes, and we extended the side walls with extra acrylic to make "arms" for the punch: when Roachie meets an opponent, it turns sharply so an arm slaps into the other robot, either knocking it away or hooking it to win a pushing match.</p>
 </div>
 </div>
 </section>
 
 <section class="section">
-<h2>02 — Mechanical Design</h2>
-<p>Two rear wheels drive the robot, and a nylon ball at the front keeps it balanced. An acrylic back panel and two
-side walls, joined with 3D-printed L-shaped connectors, form a chamber that holds collected cubes. We extended the
-side walls with additional acrylic to make "arms" for a punch: when Roachie meets an opponent, it turns sharply
-so the arm slaps into the other robot, either knocking it away or hooking it to win a pushing match.</p>
-<p>The L-shaped connectors were modeled in Fusion 360 and sliced in Bambu Studio in PLA, at 1.15&nbsp;g each. To mount the
-acrylic accurately, we printed the profile of the chassis' back panel on paper and used it as a drilling template.</p>
-<div class="pair cad even">
-<figure><img src="../images/combatrobot/roachie_bracket_cad.jpg" alt="Fusion 360 model of the L-shaped connector with two mounting holes on each face"><figcaption>L-shaped connector · Fusion 360</figcaption></figure>
-<figure><img src="../images/combatrobot/roachie_slicer.jpg" alt="Bambu Studio slicer preview of the L-shaped connector with filament estimate"><figcaption>Sliced in Bambu Studio · 1.15 g PLA</figcaption></figure>
-</div>
-<img src="../images/combatrobot/roachie_back_panel.jpg" style="background:#fff" alt="CAD of the chassis back panel (highlighted blue), whose profile was printed as a drilling template">
-</section>
-
-<section class="section">
-<h2>03 — Electronics</h2>
+<h2>02 — Electronics</h2>
 <p>Each drive wheel has its own motor, driven through an L9110 motor driver from an Arduino Uno. A TCS3200 color sensor sits at the center front of the robot, as close to the ground as possible, to read the field colors and the black border. An ultrasonic sensor at the top front detects the opposing robot. The electronics are stacked in two levels on the chassis, with a breadboard under the Arduino, added because of how many wires needed 5&nbsp;V and ground.</p>
 <img src="../images/combatrobot/roachie_circuit.jpg" style="background:#fff" alt="Circuit schematic: Arduino Uno, TCS3200 color sensor, ultrasonic sensor, two L9110 motor drivers and a 6 V battery">
 </section>
 
 <section class="section">
-<h2>04 — Software &amp; Control</h2>
+<h2>03 — Software &amp; Control</h2>
 <div class="pair cad spec">
 <figure><img src="../images/combatrobot/roachie_flowchart.jpg" alt="Flowchart of Roachie's strategy: turn left, drive until the other side's color, turn right, drive forward, punch when a robot is detected, stop at the border"></figure>
 <div>
@@ -97,7 +83,7 @@ acrylic accurately, we printed the profile of the chassis' back panel on paper a
 </section>
 
 <section class="section">
-<h2>05 — Competition Results</h2>
+<h2>04 — Competition Results</h2>
 <p>The punch was our biggest success. The ultrasonic sensor reliably triggered it in matches, and it pushed
 opposing robots away, at one point tipping one over and pushing robots off the field. The cube chamber kept
 collected cubes secure throughout matches.</p>
@@ -106,7 +92,7 @@ collected cubes secure throughout matches.</p>
 </section>
 
 <section class="section reflection">
-<h2>06 — Reflection</h2>
+<h2>05 — Reflection</h2>
 <p>Competition exposed real weaknesses. The thin rubber-band wheels and three-point contact gave little grip when
 we were pushed from the side. A delay in the border response sometimes let stored cubes slide out of the field,
 and near the edge the robot could get stuck switching back and forth. If we redesigned it, I would build a custom
