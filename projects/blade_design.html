@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wind Turbine Blade Design &amp; Testing | Laura Ren</title>
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<div class="container">
+<nav class="topnav">
+<a href="../index.html">← Home</a>
+<a href="../index.html#projects">All Projects</a>
+<a class="resume-btn" href="../files/Laura_Ren_Resume.pdf" target="_blank">Resume</a>
+</nav>
+
+<section class="hero">
+<h1>Wind Turbine Blade Design &amp; Testing</h1>
+<p class="subtitle">Cornell University · MAE 4272 · Fall 2026 · Three-person team</p>
+</section>
+
+<div class="split">
+<section class="section ov">
+<h2>01 — Project Overview</h2>
+<p>Our team designed and tested a small wind turbine to see how much shaft power we could generate at 1,950 rpm.
+The challenge was to capture as much wind as possible while keeping each blade within a 6-inch span and a 2-inch
+depth. We built a three-blade rotor with 5.9-inch blades and tested it in Cornell’s wind tunnel.</p>
+</section>
+
+<figure class="fig">
+<img src="../images/bladedesign/blade-cad.jpeg" alt="Fusion 360 model of the twisted blade with a narrow tip and a wide root attached to a mounting lug">
+<figcaption>The blade tapers from a 38 mm root to a 9.5 mm tip.</figcaption>
+</figure>
+
+<section class="section des">
+<h2>02 — Blade Design</h2>
+<p>We started with a NACA 4412 airfoil we had tested in an earlier lab. The tip travels faster than the root, so
+air meets the blade at a different angle along its length. We modeled 20 cross sections in Fusion 360, gradually
+reducing the pitch from 20.5° to 0.3°. We also narrowed the blade from 38 mm at the root to 9.5 mm at the tip,
+keeping more material where the blade attaches to the hub.</p>
+</section>
+</div>
+
+<section class="section">
+<h2>03 — Wind Tunnel Testing</h2>
+<p>We varied the brake load at five wind speeds from 4.5 to 7 m/s and recorded 68 operating points in LabVIEW. At
+5 m/s, close to our design condition, the rotor produced its highest measured power of 0.344 W at 1,730 rpm. At
+our target of 1,950 rpm, it produced an estimated 0.280 W, or 81% of that peak. For the next design, we’d adjust
+the blade twist and taper to bring peak power closer to our target speed.</p>
+<figure class="wide-fig">
+<a href="../images/bladedesign/shaft-power.png" target="_blank" title="Open full-size plot"><img src="../images/bladedesign/shaft-power.png" alt="Shaft power versus rotor speed at five wind speeds. At 5 m/s, power drops from 0.344 W at 1,730 rpm to about 0.280 W at 1,950 rpm."></a>
+<figcaption>Each curve shows one wind speed. At 5 m/s, the gray curve peaks at 1,730 rpm, to the left of the dashed 1,950 rpm target.</figcaption>
+</figure>
+</section>
+
+<section class="section reflection">
+<h2>04 — My Contribution</h2>
+<p>I helped calculate the chord and pitch at 20 points along the blade and used those dimensions to build the model
+in Fusion 360. I also helped estimate bending stress along the blade and check it against the material’s allowable
+stress. In the wind tunnel, I helped run the brake sweeps, then calculated shaft torque from the LabVIEW data and
+compared it with the brake’s rated limit.</p>
+</section>
+
+<div class="next">
+<a href="../index.html#projects">← All Projects</a>
+</div>
+
+</div>
+</body>
+</html>
