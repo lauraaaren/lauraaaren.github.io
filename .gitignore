@@ -1,3 +1,8 @@
 # Raw video recordings are too large for GitHub; commit compressed .mp4 versions instead
 *.MOV
 *.mov
+# Raw VEX source files (compressed versions are vex_*.mp4 / vex_robot.jpg)
+images/vex/demo.mp4
+images/vex/autonomous.mp4
+images/vex/fun.mp4
+images/vex/20230205_161512.jpg
