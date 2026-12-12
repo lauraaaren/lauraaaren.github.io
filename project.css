@@ -83,3 +83,6 @@ ul.contrib li{margin:8px 0}
 @media(max-width:800px){.split{grid-template-columns:1fr;grid-template-areas:"ov" "fig" "des"}.split .fig{position:static;max-width:380px;margin:0 auto 48px}}
 .wide-fig{margin:24px 0 0}
 .wide-fig img{max-height:none;background:#fff;margin:0 0 8px;cursor:zoom-in}
+.pair.awards{grid-template-columns:1.5fr .844fr;align-items:start}
+.pair.awards img{aspect-ratio:auto;object-fit:contain}
+@media(max-width:600px){.pair.awards{grid-template-columns:1fr}}
