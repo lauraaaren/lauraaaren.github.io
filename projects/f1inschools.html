@@ -24,6 +24,8 @@ CO<sub>2</sub> cylinder. As the Wind Drag Analyzer for Team SN, I ran CFD simula
 aerodynamic drag using streamlines and pressure distribution. The results informed 10+ prototype iterations
 and cut simulated drag by 40% relative to our initial design at the same airflow speed.
 </p>
+<p class="links-row"><a href="../files/f1inschools/F1iS_Design_Portfolio_SN.pdf" target="_blank"><b>Team Design &amp; Engineering Portfolio (PDF) →</b></a>
+</p>
 </section>
 
 <div class="grid">
@@ -45,11 +47,17 @@ and cut simulated drag by 40% relative to our initial design at the same airflow
 
 <section class="section">
 <h2>01 — Design Iterations</h2>
-<p>We modeled the car in Fusion 360 and evolved it through several major versions, from Car 1 through Car 2 and
-Car 3 to the final car. After each version, I ran it through the same CFD test at a 20 m/s wind speed and compared
+<p>We modeled the car in Fusion 360 and evolved it through four major versions, from Car 1 through Car 2 and
+Car 3 to the final car. Starting with Car 2, I ran each version through a CFD test at a 20 m/s wind speed and compared
 the surface static pressure maps and flow traces. High-pressure regions and disturbed flow showed us where the
 next iteration should change the shape.</p>
-<p>The final car combined the features that performed best in simulation:</p>
+<div class="pair two">
+<figure><img src="../images/f1inschool/f1_cad1.jpg" alt="Fusion 360 model of Car 1"><figcaption>Car 1</figcaption></figure>
+<figure><img src="../images/f1inschool/f1_cad2.jpg" alt="Fusion 360 model of Car 2"><figcaption>Car 2: first car tested in FloEFD</figcaption></figure>
+<figure><img src="../images/f1inschool/f1_cad3.jpg" alt="Fusion 360 model of Car 3"><figcaption>Car 3</figcaption></figure>
+<figure><img src="../images/f1inschool/f1_render.jpg" alt="Rendering of the final car"><figcaption>Final car (render)</figcaption></figure>
+</div>
+<p style="margin-top:24px">The final car combined the features that performed best in simulation:</p>
 <ul style="margin-left:22px">
 <li>A bullet-shaped nose and a teardrop-shaped body</li>
 <li>An elliptical, swept rear wing</li>
@@ -61,14 +69,27 @@ next iteration should change the shape.</p>
 
 <section class="section">
 <h2>02 — Making the CFD Trustworthy</h2>
-<p>To make the results reliable and comparable between designs, I refined the simulation setup:</p>
+<p>Our first simulations ran on the software's default settings. Reviewing the results showed several setup problems, so I refined the simulation step by step:</p>
 <ul style="margin-left:22px">
-<li><b>Computational domain:</b> the −Z boundary is tangent to the wheels (the track surface), +Z extends 5× the car
-height, the domain extends 3× the car length ahead and 5× behind, and ±X extends 3× the car width on each side.</li>
-<li><b>CO<sub>2</sub> cylinder:</b> the cylinder model is loaded into the car before testing, so the simulated geometry matches the car as raced.</li>
-<li><b>Mesh refinement:</b> raised from level 3 to level 7 (1,097,961 cells), with the number of iterations doubled. Each run took about an hour.</li>
-<li><b>Unified pressure scale:</b> all pressure plots use the same 101,025–101,625 Pa range, so designs can be compared side by side.</li>
+<li><b>Computational domain:</b> the default domain left uneven distances around the car, and airflow was simulated
+underneath the wheels, which lowered the pressure under the car and distorted the lift estimate. I reset it: the −Z
+boundary is tangent to the wheels, +Z extends 5× the car height, the domain extends 3× the car length ahead and 5× behind,
+and ±X extends 3× the car width on each side.</li>
+<li><b>CO<sub>2</sub> cylinder:</b> flow traces showed air flowing back into the empty cylinder cavity at the rear, which
+affected the drag estimate, so the cylinder model is now loaded into the car before testing.</li>
+<li><b>Mesh refinement:</b> the automatic mesh (maximum refinement level 3) gave results that were too rough. I raised it to
+level 7 (1,097,961 cells) and doubled the number of iterations, so each run took about an hour instead of about a minute.</li>
+<li><b>Unified pressure scale:</b> early pressure maps each used their own scale and could not be compared, so all
+later plots use the same 101,025–101,625 Pa range.</li>
 </ul>
+<div class="pair two">
+<figure><img src="../images/f1inschool/f1_cfd_first.jpg" alt="First FloEFD surface static pressure map of Car 2"><figcaption>First surface pressure map (Car 2, default setup)</figcaption></figure>
+<figure><img src="../images/f1inschool/f1_cfd_refined.jpg" alt="Surface static pressure map with refined mesh"><figcaption>Refined mesh and unified pressure scale</figcaption></figure>
+</div>
+<p style="margin-top:24px">The refined simulations also pointed to specific design problems. For example, the flow traces on Car 3 showed that its
+front wing did little to divert air away from the front wheels, so most of the airflow still hit the wheels and created a
+high-pressure area. The final car's side boxes were designed to direct this front-wheel airflow and vortex underneath the car.</p>
+<img class="media" src="../images/f1inschool/f1_flow.jpg" style="background:#fff" alt="FloEFD flow trace around Car 3, with the airflow hitting the front wheel circled">
 </section>
 
 <section class="section">
@@ -81,8 +102,8 @@ height, the domain extends 3× the car length ahead and 5× behind, and ±X exte
 
 <section class="section reflection">
 <h2>04 — Reflection</h2>
-<p>Our final car turned out to violate the competition's cargo-space rule. While we focused on aerodynamics,
-a regulation check slipped through. The CFD work taught me how much a simulation's setup (domain size,
+<p>Our final car turned out to violate the competition's cargo-space rule. In pushing for the smallest frontal area and lowest drag,
+we neglected the space the rules require for the cargo. The CFD work taught me how much a simulation's setup (domain size,
 mesh resolution and a consistent scale) determines whether its results can be trusted. The rule violation taught me to
 check the design against every constraint, not just the one I am optimizing.</p>
 </section>
