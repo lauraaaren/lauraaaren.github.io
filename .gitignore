@@ -12,3 +12,9 @@ images/f1inschool/2022*.jpg
 images/bladedesign/*.md
 # Engineering notebooks (source material; list teammates)
 images/vex/*.docx
+# Raw VEX photos and award certificates (web versions are vex_*.jpg)
+images/vex/2022*.jpg
+images/vex/2023030*.jpg
+images/vex/*!p.jpg
+images/vex/*.pdf
+images/vex/西安赛照片.jpg
