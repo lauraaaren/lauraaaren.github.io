@@ -44,33 +44,83 @@ Asia-Pacific regional awards among 75+ competing teams.
 </div>
 
 <section class="section">
-<h2>01 — Robot Design</h2>
-<div class="pair cad spec">
-<figure><img src="../images/vex/vex_robot.jpg" alt="Our VEX competition robot on the field among yellow game discs"></figure>
-<div>
-<p>Each season brings a new game, so each robot started from the game objectives. Across six robots, I designed
-and built:</p>
-<ul>
-<li>Geared drivetrains</li>
-<li>Flywheel launchers</li>
-<li>Ring intake mechanisms</li>
-<li>Color-sorting ball-handling mechanisms</li>
+<h2>01 — 2020–21 Season: Change Up (Team 263R)</h2>
+<p>Change Up was a ball-scoring game. Robots collect red and blue balls and shoot them into nine goals, with up to three
+balls in each goal. The ball on top owns the goal, and owning a full row of goals earns bonus points. On Team 263R I worked
+on building the robot and wrote the team's engineering notebook. We built three generations of robot that season.</p>
+<div class="pair three">
+<figure><img src="../images/vex/vex_cu_front.jpg" alt="Front of the Change Up robot showing the intake rollers and conveyor"><figcaption>Robot front and intake</figcaption></figure>
+<figure><img src="../images/vex/vex_cu_shooter.jpg" alt="Shooting roller made of sprockets and elastic bands wrapped in mesh, with a red ball behind it"><figcaption>Shooting roller</figcaption></figure>
+<figure><img src="../images/vex/vex_cu_gen3.jpg" alt="Third-generation Change Up robot with conveyor rollers and a ball inside"><figcaption>Third-generation robot</figcaption></figure>
+</div>
+<ul class="contrib" style="margin-top:20px">
+<li><b>Generation 1 → 2:</b> the first robot's folding arms sprang open at the start of each match. After our Beijing
+competition we found they only added risk, so the second robot used fixed straight arms that stayed within the size limit.
+It was also built to be light and fast: we split non-structural aluminum channels in half and braced the rear with triangles.</li>
+<li><b>Drivetrain:</b> two rear motors, with the front wheels driven through gears. We bolted each gear directly to its
+omni wheel to reduce small misalignments that caused errors in autonomous.</li>
+<li><b>Intake &amp; conveyor:</b> the flapped intake sprockets jammed against the goal walls, so we replaced them with rubber
+wheels. Balls are carried up by rollers made of sprockets and elastic bands wrapped in mesh, against a mesh-covered PVC backboard.</li>
+<li><b>Shooter:</b> a 60:12 gear ratio on a 200 rpm motor spins the shooting roller at 1,000 rpm. The shooting hood is held folded
+by a rubber band on the roller axle, and unlatches by itself when the roller first turns at the start of a match.</li>
+<li><b>Generation 3:</b> we added a sorting system. A color sensor next to the ejection roller detects opponent balls and
+ejects them automatically, so the driver can collect any ball without wasting time. We also moved the front wheels back so
+the robot could start closer to the center line without crossing it during autonomous.</li>
 </ul>
-<p>We prototyped and tested mechanisms for 25+ hours a week, using our test results and what we learned from
-other teams' designs to refine gear ratios, weight distribution and torque output for better scoring.</p>
-</div>
-</div>
 </section>
 
 <section class="section">
-<h2>02 — Autonomous</h2>
-<p>Every match starts with a 15-second autonomous period. I tuned our autonomous routines and robot behavior in
+<h2>02 — 2021–22 Season: Tipping Point (Team 12306G)</h2>
+<p>In Tipping Point, robots score rings onto movable goals, then carry goals onto a raised platform at the end of the match.
+On Team 12306G I worked on building and programming. We went through four generations of robot that season, each one
+shaped by what went wrong in practice matches and competitions.</p>
+<div class="pair three">
+<figure><img src="../images/vex/vex_tp_gen2_hang.jpg" alt="Second-generation Tipping Point robot with its folding arm extended upward"><figcaption>Gen 2: arm extended to hang rings</figcaption></figure>
+<figure><img src="../images/vex/vex_tp_gen2.jpg" alt="Second-generation Tipping Point robot from the side, with omni wheels and a chain ring intake"><figcaption>Gen 2: front clamp and ring intake</figcaption></figure>
+<figure><img src="../images/vex/vex_tp_gen3.jpg" alt="Third-generation Tipping Point robot with chain lift, pneumatic cylinder and pink side plates"><figcaption>Gen 3: carries three goals</figcaption></figure>
+</div>
+<ul class="contrib" style="margin-top:20px">
+<li><b>Generation 2:</b> designed around hanging rings on the high branch, using a three-stage folding arm and a
+pneumatic gate that held rings in place while the bar was upside down. Its chain-driven ring intake broke when it jammed,
+so we added zip ties at the weak links to take up the load.</li>
+<li><b>Autonomous trade-off:</b> our front fork reached the center goal before opponents, but robots with rear clamps could
+take it back while we lifted. We added a quick turn to drag the goal out of reach before lifting. It worked against
+rear-clamp robots, but the fork often flung the goal away, so we dropped that route.</li>
+<li><b>Generation 3:</b> practice matches showed that a goal was only safe when the robot was carrying it, and that a
+four-motor drive struggled to climb the platform. The third robot carried three goals and used a six-motor drive. We freed
+up the extra motors by switching the front arm to pneumatics and dropping the high-branch hang, which our drivers never had
+time to use in matches.</li>
+<li><b>Generation 4:</b> rubber-band hooks on the front fork held goals in place during collisions, and the rear clamp's
+spikes were replaced with rollers so it could grab goals more reliably.</li>
+<li><b>Programming:</b> I grouped the drive motors so they could be commanded together, wrapped multiple pneumatic valves into
+named states such as "release" and "lock", wrote separate autonomous routines for each side of the field, and used PID
+control so the robot executed each move accurately.</li>
+</ul>
+<p style="margin-top:16px">One lesson from this season stuck with me: when a pneumatic cylinder would not fully open, the cause turned out to be
+an air tube pinched by the moving lift. It happened again on the fourth robot until the tube broke. Since then, I plan tube
+and cable routing, with enough slack, around every moving joint.</p>
+</section>
+
+<section class="section">
+<h2>03 — 2022–23 Season: Spin Up</h2>
+<div class="pair cad spec">
+<figure><img src="../images/vex/vex_robot.jpg" alt="Our VEX competition robot on the field among yellow game discs"></figure>
+<div>
+<p>Spin Up was a disc-launching game, and it was my final season. The video at the top of this page shows our robot in a
+match, launching discs into the goal.</p>
+<p>Across all three seasons, I designed and built geared drivetrains, flywheel launchers, ring intakes and color-sorting
+ball handling. We prototyped and tested mechanisms for 25+ hours a week, using our test results and what we learned from
+other teams' designs to refine gear ratios, weight distribution and torque output for better scoring.</p>
+</div>
+</div>
+<h3 class="sub">Autonomous</h3>
+<p style="margin-top:12px">Every match starts with a 15-second autonomous period. I tuned our autonomous routines and robot behavior in
 VEXcode, refining them through testing and competition.</p>
 <video class="media" src="../images/vex/vex_auton.mp4" poster="../images/vex/vex_auton_poster.jpg" muted loop playsinline controls></video>
 </section>
 
 <section class="section reflection">
-<h2>03 — Leading the Team</h2>
+<h2>04 — Leading the Team</h2>
 <p>As club and team lead, I led a team of eight through three seasons of design, building and competition. VEX was where I learned to design under real constraints: a fixed parts system, a hard competition deadline, and a game that rewards reliability. Testing early, iterating quickly and studying how other teams solved the same problem shaped how I approach mechanical design today.</p>
 </section>
 
