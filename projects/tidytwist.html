@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TidyTwist | Laura Ren</title>
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<div class="container">
+<nav class="topnav">
+<a href="../index.html">← Home</a>
+<a href="../index.html#projects">All Projects</a>
+<a class="resume-btn" href="../files/Laura_Ren_Resume.pdf" target="_blank">Resume</a>
+</nav>
+
+<section class="hero">
+<h1>TidyTwist</h1>
+<p class="subtitle">A rotating travel organizer that holds four 3.4 oz squeeze bottles in one twist-to-select casing</p>
+<img class="media" src="../images/tidytwist/tt_cover.jpg" alt="The assembled TidyTwist prototype, the open casing with four bottles inside, and the four-bottle tray">
+<p class="summary">
+TidyTwist keeps four travel-size liquids in a single 3D-printed casing. Rotating an inner tray from the bottom of the case
+brings the bottle you want to a window in the side, so you can squeeze it without taking anything apart. Our team
+designed, 3D printed and assembled the prototype, then analyzed how it could be manufactured, assembled and disposed of
+at scale.
+</p>
+<p class="links-row"><a href="../files/cornellwork/ODP-TidyTwist.pdf" target="_blank"><b>Final Report (PDF) →</b></a>
+</p>
+</section>
+
+<div class="grid">
+<div class="card">
+<h3>Project Overview</h3>
+<p><b>Course:</b> Product Design, Cornell University</p>
+<p><b>Year:</b> 2025</p>
+<p><b>Type:</b> Team project</p>
+<p><b>Tools:</b> Fusion 360 · 3D Printing · DFMA</p>
+</div>
+<div class="card metrics">
+<h3>Key Features</h3>
+<p>Four 3.4 oz squeeze bottles on a rotating tray</p>
+<p>Rotate the tray from the bottom to select a bottle</p>
+<p>Side window for squeezing without opening the case</p>
+<p>Threaded top and bottom caps to prevent leaks</p>
+</div>
+</div>
+
+<section class="section">
+<h2>01 — How It Works</h2>
+<p>The design has four main parts. The <b>top cap</b> carries a rubber handle and locks the center shaft, which runs through the
+<b>inner rotatable tray</b> that holds the four squeeze bottles. The tray sits inside the <b>outer shell</b>, which has a
+horizontal squeeze window in its side and a liquid outlet in its bottom layer. A threaded <b>bottom cap</b> closes the shell.
+The user rotates the tray from the bottom to line up the chosen bottle with the window and the outlet.</p>
+<img src="../images/tidytwist/tt_sketch.jpg" style="background:#fff" alt="Annotated sketch of the rotatable compartmented liquid dispenser showing the top cap and center shaft, inner tray with four bottles, outer shell with squeeze window, and bottom cap">
+<p>The sketch also records what we changed between prototypes:</p>
+<ul class="contrib" style="margin-top:12px">
+<li>Hot glue was not strong enough to hold the shaft to the top cap, so we modeled a hollow cylinder on the cap with holes for a horizontal bolt.</li>
+<li>To avoid printing overhangs, we split the tray and the pivot rod into separate parts, held in place by a small cylinder and notch.</li>
+<li>We added two openings in the shell's bottom layer so the wings on the center rod could pass through.</li>
+<li>We enlarged the liquid outlet, because the bottles' outlets were not centered, and made the bottom cap taller.</li>
+</ul>
+<img src="../images/tidytwist/tidytwistCAD.jpg" style="background:#fff" alt="CAD renders of TidyTwist showing the outer shell, rotating bottle tray and center shaft">
+</section>
+
+<section class="section">
+<h2>02 — Prototype</h2>
+<p>The outer case, caps, four-bottle holder and inner rotating parts were 3D printed in PLA. The squeeze bottles and
+the central rod were bought from vendors. Across our prototypes, the parts and materials cost $384.69 in total.</p>
+<div class="pair three cad even">
+<figure><img src="../images/tidytwist/tt_bottles_in_case.jpg" alt="Open casing with four squeeze bottles around the center rod"><figcaption>Bottles in the casing</figcaption></figure>
+<figure><img src="../images/tidytwist/tt_rod_cap.jpg" alt="Top cap with the center rod attached"><figcaption>Top cap and center rod</figcaption></figure>
+<figure><img src="../images/tidytwist/tt_case_inside.jpg" alt="Inside of the empty outer shell showing the rod pivot and the liquid outlet"><figcaption>Shell bottom with pivot and outlet</figcaption></figure>
+<figure><img src="../images/tidytwist/tt_lid.jpg" alt="Lowering the top cap and rod into the outer shell"><figcaption>Assembling the top cap</figcaption></figure>
+<figure><img src="../images/tidytwist/tt_bottom_view.jpg" alt="Bottom of the shell with the rod secured through the pivot"><figcaption>Rod secured at the bottom</figcaption></figure>
+<figure><img src="../images/tidytwist/tt_filling.jpg" alt="Filling a squeeze bottle next to the four-bottle tray"><figcaption>Refilling a bottle</figcaption></figure>
+</div>
+</section>
+
+<section class="section">
+<h2>03 — Design for Manufacturing &amp; Assembly</h2>
+<p><b>Manufacturing.</b> The 3D-printed parts alone cost more than $200 and took hours to print, which would not scale
+to 100+ units. We chose injection molding for every previously printed part (the caps, outer case, bottle holder, tray and
+center rod), keeping only the stretchy band and the inner rod as vendor parts. To prepare for molding, we added
+fillets and parting lines to the top and bottom caps, and changed the tray from a "flower" outline to a rounded square
+to simplify the mold.</p>
+<p><b>Assembly.</b> We used mistake-proofing (poka-yoke) so the product could only go together one way:</p>
+<ul class="contrib" style="margin-top:12px">
+<li>Two small pins on the center rotator line up with notches in the tray and the bottom of the shell.</li>
+<li>The top and bottom caps have slightly different diameters, and the bottom cap is deeper, so the caps cannot be swapped.</li>
+<li>The loose screw at the bottom of the rod was replaced with a soft plastic notch attached to the rod, so it cannot be lost while refilling.</li>
+<li>The top cap's screw holes were standardized to 3 mm to fit a standard M3 screw.</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>04 — Sustainability</h2>
+<p>Using the 2030 calculator, we estimated the prototype's carbon footprint at 10.38 kg CO<sub>2</sub>e. Assembly was the
+largest contributor at 7.32 kg CO<sub>2</sub>e, followed by material acquisition and processing. PLA is biodegradable
+under the right conditions but is not accepted by most curbside recycling programs. To lower the footprint, we
+recommended natural rubber for the handle, locally sourced bottles, and injection molding in place of 3D printing.</p>
+</section>
+
+<section class="section reflection">
+<h2>05 — Reflection &amp; Next Steps</h2>
+<p>Our biggest challenge was 3D printing. The threads on the top and bottom caps were hard to get right. Even after
+reprinting, they did not screw on as easily as we wanted. Because most of the product was printed, our schedule also
+depended on when the parts came off the printers. For the next iteration, we planned to build a prototype with the DFMA
+changes and add a cover over the bottle window to make it waterproof. We also planned to test it with different fluids
+and travel conditions and run beta interviews with travelers before deciding whether to bring it to market.</p>
+</section>
+
+<div class="next">
+<a href="../index.html#projects">← All Projects</a>
+</div>
+
+</div>
+</body>
+</html>
