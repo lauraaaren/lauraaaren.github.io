@@ -16,55 +16,97 @@
 
 <section class="hero">
 <h1>Haptic Compound Bow</h1>
-<p class="subtitle">Motorized force feedback that recreates the feel of drawing and aiming a bow</p>
+<p class="subtitle">A three-degree-of-freedom kinesthetic interface for virtual archery, with directional aiming guidance</p>
 <video class="media" src="../images/hapticbow/bow_loop.mp4" poster="../images/hapticbow/bow_loop_poster.jpg" autoplay muted loop playsinline aria-label="A player draws and releases the haptic bow while the archery game runs on a laptop"></video>
 <p class="summary">
-Our haptic bow is an interactive archery game that uses motorized force feedback to simulate the feeling of
-pulling back and aiming a real bowstring. Players aim and shoot at virtual targets while experiencing different
-levels of resistance, using haptics to make the game more realistic and immersive.
+Our haptic bow is a physical controller for an archery game in Unity. Players aim by turning and tilting the grip
+and shoot by drawing and releasing a motorized bowstring. When guidance is on, motors in the base nudge the grip toward
+the target. We built the system from scratch, then ran a ten-person user study to test whether this guidance helps
+players hit a moving target, and how it affects their sense of control. We wrote up the work as an IEEE-format
+conference paper.
 </p>
 </section>
 
 <div class="grid">
 <div class="card">
 <h3>Project Overview</h3>
-<p><b>Course:</b> Design of Haptic Systems, Cornell University</p>
+<p><b>Course:</b> Design and Control of Haptic Systems, Cornell University</p>
 <p><b>Year:</b> 2026</p>
-<p><b>Type:</b> Team project, built from scratch</p>
-<p><b>Tools:</b> Fusion 360 · 3D Printing · Hapkit · Arduino</p>
+<p><b>Type:</b> Three-person team project, built from scratch</p>
+<p><b>Tools:</b> Fusion 360 · 3D Printing · DYNAMIXEL · Hapkit · Python · Unity</p>
 </div>
 <div class="card metrics">
 <h3>Key Features</h3>
-<p>Capstan drives for low-backlash force transmission</p>
-<p>Force rendering of the bowstring's draw resistance</p>
-<p>Motorized pitch and yaw axes for aiming</p>
-<p>Virtual archery game with live draw feedback</p>
+<p>3 DOF: yaw (−60° to +60°), pitch (−15° to +60°) and bowstring draw</p>
+<p>Capstan drives with 22:1 (yaw) and 20:1 (pitch) torque ratios</p>
+<p>Motorized bowstring that returns the string after release</p>
+<p>Minimum-jerk guidance cues computed in Unity</p>
+<p>User study with 10 participants and 90 trials</p>
 </div>
 </div>
 
 <section class="section">
-<h2>01 — Research Purpose</h2>
-<p>We designed a user study to see whether small directional nudges through the bow grip help players land shots
-closer to the center of a target in Unity. Players aim at both stationary and moving targets under three
-conditions: no guidance, guidance that can activate at 5° of aiming error, and guidance that can activate at 1°.
-We keep bowstring resistance and virtual draw constant so we can focus on the effect of the cues.</p>
-<p>We also want to understand how that guidance feels. After each round, players rate how easy it was to aim, how
-much control they felt over the bow, and how much physical effort it took. Comparing those ratings with shot
-accuracy lets us ask whether cues that help players aim also feel intuitive, and whether cueing smaller errors
-helps or starts to interrupt movements players are already making.</p>
+<h2>01 — Research Question</h2>
+<p>Aiming in a virtual environment is hard: players have to line up the arrow and target in both yaw (left and right)
+and pitch (up and down), and a moving target makes it harder. Previous haptic archery systems mostly focus on how the
+bowstring resistance feels. We instead asked whether directional guidance through the grip helps players aim, and how
+it affects their sense of control.</p>
+<p>Players first practiced with a stationary target, then shot at a target moving side to side under three conditions:
+no cues, and guidance that can activate at a 1° or a 5° aiming error. Each of the ten participants shot three arrows per
+condition. After each condition they rated how easy it was to aim, how much control they felt over the bow, and how much
+physical effort it took.</p>
 </section>
 
 <section class="section">
 <h2>02 — Mechanical Design</h2>
-<p>We designed the bow and its aiming base in Fusion 360. The base has separate yaw and pitch drives, each with
-its own Hapkit mount and motor pulley, so the player can rotate the bow side to side and tilt it up and down.
-A capstan drive at the top of the bow limb couples the bowstring to a motor, so the system can push back as
-the string is drawn.</p>
-<img src="../images/hapticbow/bow_cover.jpg" style="background:#fff" alt="Fusion 360 CAD of the full haptic bow assembly: bow limb with capstan pulley at the top, handle, pitch sector, and yaw base">
+<p>We designed the bow and its aiming base in Fusion 360 and 3D printed them in PLA. The bow sits on a circular capstan
+drive for yaw, and a second capstan drive at the center of the base handles pitch. We tilted the pitch sector so that the
+mechanism stays below the grip, leaving room for the player's hand to draw the string.</p>
+<figure class="wide-fig">
+<a href="../images/hapticbow/bow_paper_fig3.jpg" target="_blank"><img src="../images/hapticbow/bow_paper_fig3.jpg" alt="Left: the assembled prototype with labels for the bowstring module, grip, bowstring and Unity display, and arrows for yaw, pitch and draw. Right: the CAD assembly with labels for the bowstring pulley, RF-370 motor, pitch and yaw sectors, and the two XC330 motors"></a>
+<figcaption>The prototype with its motion axes, and the CAD assembly with its drive components (figure from our paper).</figcaption>
+</figure>
+<ul class="contrib" style="margin-top:24px">
+<li><b>Yaw and pitch drives:</b> each axis is driven by a DYNAMIXEL XC330-M288-T motor. A 5 mm motor pulley on a 110 mm
+yaw sector and a 100 mm pitch sector gives ideal ratios of 22:1 and 20:1. Using the motor's continuous torque rating and
+assuming no cable slip, that works out to 4.09 N·m in yaw and 3.72 N·m in pitch.</li>
+<li><b>Bowstring module:</b> the string runs from a lower pulley to an upper pulley at the top of the bow, which is driven
+through a steel-cable capstan by a motor. The motor keeps the string under tension while it is drawn and pulls it back
+toward rest after release. A sleeve bearing on the upper pulley reduces friction so the pull feels smooth.</li>
+<li><b>Capstans:</b> 3D-printed PLA pulleys with grooves that guide nylon-coated stainless steel cable.</li>
+</ul>
 </section>
 
 <section class="section">
-<h2>03 — Demo</h2>
+<h2>03 — Sensing &amp; Control</h2>
+<p>Yaw and pitch angles come from the DYNAMIXEL encoders, calibrated against known grip orientations and zeroed at a
+neutral pose at the start of each session. The bowstring position is measured by a magnetoresistive (MR) sensor on a
+Hapkit board. Two Python bridges stream these measurements to Unity, and send guidance commands back to the motors.</p>
+<div class="fig-side">
+<figure><img src="../images/hapticbow/bow_paper_fig4.png" alt="Three plots over time: the raw MR sensor reading jumping from 965 to 52 counts at a period boundary, the unwrapped position rising smoothly with a 13-count step at that point, and the motion activity used for event detection"><figcaption>Raw MR reading, unwrapped position and motion activity during one draw (figure from our paper).</figcaption></figure>
+<div>
+<p><b>Detecting draw and release.</b> The MR sensor gives a sawtooth signal that wraps around several times during a draw,
+which first showed up as false velocity spikes that looked like releases. We median-filter the signal and unwrap it
+across each period boundary to get a continuous position. A four-state machine on the Hapkit (seating, rest, drawn,
+returning) sends DRAW and RELEASE events to Unity. A release only counts when draw distance, return speed and return
+distance all agree.</p>
+</div>
+</div>
+<ul class="contrib" style="margin-top:24px">
+<li><b>Finding the aim point:</b> to guide a player, the system needs the grip angles that would put an arrow in the
+center of the target. Unity solves for them with Newton's method, using a finite-difference Jacobian of the simulated
+arrow's impact point. For the moving target, the solution updates every frame.</li>
+<li><b>When to cue:</b> a cue fires when the error on either axis reaches the threshold (1° or 5°) <i>and</i> the player
+hasn't reduced it by 0.25° over the last 0.2 s, so players already correcting aren't interrupted. Cues pause during
+release and reload, with at least 0.5 s between cues.</li>
+<li><b>How the cue moves:</b> each cue covers half the error (0.6° to 8°), leaving at least 0.4° for the player to
+correct. It follows a minimum-jerk trajectory with velocity control and proportional feedback, so it starts and stops
+smoothly. Our first linear trajectory felt abrupt, which is why we switched.</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>04 — Demo</h2>
 <p>Three trials in one take: a fixed target, a moving target without haptic cues, and a moving target with haptic
 cues. Jump straight to a trial below.</p>
 <video class="media" id="demo" src="../images/hapticbow/bow_demo.mp4" poster="../images/hapticbow/bow_demo_poster.jpg" controls preload="metadata" playsinline></video>
@@ -86,29 +128,41 @@ cues. Jump straight to a trial below.</p>
 </section>
 
 <section class="section">
-<h2>04 — Force Rendering &amp; Game</h2>
-<p>As the player pulls the string back, the motor renders the resistance of a real draw, and the game shows the
-draw strength and resulting arrow speed in real time. Integrating the mechanism, actuation, and software showed
-me how mechanical design and actuation together shape a person's interaction with a device.</p>
+<h2>05 — The Game</h2>
+<p>The Unity game shows the bow in first person, with the draw strength and arrow speed updating live as the string is
+pulled. Arrows fly under Unity's physics engine, and hits are scored from 10 points at the center to 1 at the outer ring.
+The moving target sweeps side to side with a 2.1 m amplitude and a 14 s period. Every trial logs the handle trajectory,
+motor activity, release events and shot outcome for analysis.</p>
 <img src="../images/hapticbow/bow_game.jpg" alt="Archery game interface showing a target, draw meter at full draw, and score">
 </section>
 
 <section class="section">
-<h2>05 — User Study Results</h2>
-<p>We tested whether small nudges through the bow grip could help players aim at a target moving side to side in
-Unity. Nine participants rated all three conditions: no guidance, hints triggered at a 5° aiming error, and hints
-triggered at a 1° aiming error.</p>
-<img src="../images/hapticbow/bow_survey.png" style="background:#fff" alt="Mean ratings from nine participants for aiming ease, perceived control and physical effort under no hints, 5° hints and 1° hints">
-<p>Players rated aiming ease similarly across all three conditions. The clearest difference was how much control
-they felt they had over the bow. Perceived control averaged 4.33 out of 5 without hints, compared with 3.11 for
-5° hints and 3.33 for 1° hints. All nine players noticed the 1° cues, compared with seven for the 5° cues.</p>
-<p>For our next iteration, we'd focus on when the bow intervenes so players can feel the cues while still making
-their own corrections. The survey tells us how aiming felt. Comparing where the arrows landed would tell us
-whether the cues also changed shot accuracy.</p>
+<h2>06 — User Study Results</h2>
+<p><b>Accuracy did not improve.</b> Mean shot scores were 6.53 with no cues, 5.53 at 1° and 6.23 at 5°, with 27, 26 and 28
+hits out of 30. These differences were not statistically significant.</p>
+<p><b>The 1° cues changed how players moved.</b> All ten participants moved the handle more in the last second before release
+at 1° than in either other condition: 4.12° on average, compared with 1.44° with no cues and 1.86° at 5°. The motors were
+still driving in the final second in 22 of 30 trials at 1°, but only 3 of 30 at 5°. The overall differences in
+final-second handle travel and motor drive stayed significant after a Holm correction across all 35 tests.</p>
+<figure class="wide-fig">
+<a href="../images/hapticbow/bow_paper_fig7.png" target="_blank"><img src="../images/hapticbow/bow_paper_fig7.png" alt="For each of ten participants, the change from the no-cue baseline in final-second handle travel, which is positive for everyone at 1°, and in mean shot score, which is mixed"></a>
+<figcaption>Change from the no-cue baseline for each participant, in (a) handle travel in the final second and (b) mean shot score (figure from our paper).</figcaption>
+</figure>
+<p style="margin-top:24px"><b>Players felt less in control with guidance.</b> Eight of the nine participants who completed every
+questionnaire rated their control lower on average with guidance. Mean control ratings were 4.33 out of 5 with no cues,
+3.00 at 1° and 3.44 at 5°. This difference was significant within the questionnaire tests, but not after correcting across
+all 35 tests.</p>
+<figure class="wide-fig">
+<a href="../images/hapticbow/bow_paper_fig8.png" target="_blank"><img src="../images/hapticbow/bow_paper_fig8.png" alt="Left: bar chart of trials with motor drive at any time and in the final second, 0 and 0 with no cue, 30 and 22 at 1°, 25 and 3 at 5°. Right: perceived control ratings for each participant, with means of 4.33, 3.00 and 3.44"></a>
+<figcaption>(a) Trials with directional motor drive, out of 30 per condition. (b) Perceived control ratings, with lines linking each participant's ratings (figure from our paper).</figcaption>
+</figure>
+<p style="margin-top:24px">Our reading is that the 1° cues kept pushing players right up to the moment of release, which may
+have made it harder for them to settle their aim. Players could also aim from the visual target, so some may have relied
+on that and resisted the cues.</p>
 </section>
 
 <section class="section reflection">
-<h2>06 — Reflection</h2>
+<h2>07 — Reflection &amp; Next Steps</h2>
 <p>Choosing the yaw motor took us three tries, because it had to do two things at once: the grip had to turn
 easily when the player aimed on their own, and the motor still had to deliver a directional cue the player could
 feel through the grip. We started with the RF-370, but in our setup it was too weak to produce noticeable aiming
@@ -119,6 +173,11 @@ on the DYNAMIXEL XC330-M288-T, which in our prototype let players turn the grip 
 enough torque for them to feel a directional nudge. Testing the assembled mechanism taught me to evaluate an
 actuator from both sides. I had first focused on whether the motor could move the grip, but I also needed to
 test how easily the player could move it when no cue was being applied.</p>
+<p>The study also showed the limits of our prototype. Friction in the bowstring mechanism and the capstan drive meant
+we had to readjust between runs, and the base wasn't fixed down, so we held it in place during trials. Next, we would
+mount the base, reduce friction in the pulleys, and widen the yaw and pitch range. For the study, we would adjust the
+fixed 0.5 s lookahead to each player's reaction time, counterbalance the order of all three conditions, and test more
+participants.</p>
 </section>
 
 <div class="next">
