@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Haptic Compound Bow | Laura Ren</title>
 <link rel="stylesheet" href="../project.css">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </head>
 <body>
 <div class="container">
@@ -66,6 +67,10 @@ mechanism stays below the grip, leaving room for the player's hand to draw the s
 <figure class="wide-fig">
 <a href="../images/hapticbow/bow_paper_fig3.jpg" target="_blank"><img src="../images/hapticbow/bow_paper_fig3.jpg" alt="Left: the assembled prototype with labels for the bowstring module, grip, bowstring and Unity display, and arrows for yaw, pitch and draw. Right: the CAD assembly with labels for the bowstring pulley, RF-370 motor, pitch and yaw sectors, and the two XC330 motors"></a>
 <figcaption>The prototype with its motion axes, and the CAD assembly with its drive components (figure from our paper).</figcaption>
+</figure>
+<figure class="cad-viewer">
+<model-viewer src="../models/haptic_bow.glb" poster="../images/hapticbow/bow_full_cad.jpg" alt="Interactive 3D CAD model of the haptic bow and its aiming base" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" interaction-prompt="auto" shadow-intensity="1" shadow-softness="0.8" exposure="1" tone-mapping="neutral" camera-orbit="90deg 75deg auto"></model-viewer>
+<figcaption>Interactive CAD model: drag to rotate, scroll or pinch to zoom.</figcaption>
 </figure>
 <ul class="contrib" style="margin-top:24px">
 <li><b>Yaw and pitch drives:</b> each axis is driven by a DYNAMIXEL XC330-M288-T motor. A 5 mm motor pulley on a 110 mm
