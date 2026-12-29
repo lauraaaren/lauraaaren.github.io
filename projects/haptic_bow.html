@@ -85,25 +85,26 @@ toward rest after release. A sleeve bearing on the upper pulley reduces friction
 
 <section class="section">
 <h2>03 — Structural Analysis</h2>
-<p>The grip sits at the end of a long printed arm, so I ran a static stress simulation in Fusion 360 to check how the bow, grip, arm
-and pitch sector hold up when a player handles the grip. The pitch sector was held at its pivot, and I applied a 10 N
-load at the grip in two directions: sideways, as when a player swings the bow to aim, and upward. Deformation in the
-figures is shown at 2× scale.</p>
+<p>The grip sits at the end of a long printed arm, so I ran static finite element analyses in Fusion 360 to check how
+the bow, grip, arm and pitch sector hold up when a player handles the grip. I applied a 10 N load at the grip in two
+separate cases: sideways, as when a player swings the bow to aim, and vertical. In both, the pivot was fully restrained
+and the connections between parts were modeled as perfectly bonded. Deformation in the figures is shown at 2× scale.</p>
 <div class="pair cad two">
 <figure><a href="../images/hapticbow/fea_side_displacement.png" target="_blank"><img src="../images/hapticbow/fea_side_displacement.png" alt="Displacement plot under a 10 N sideways load at the grip: zero at the pitch pivot, rising along the arm to a maximum of 7.56 mm at the middle of the bow riser"></a><figcaption>Sideways load: displacement (max 7.56 mm)</figcaption></figure>
 <figure><a href="../images/hapticbow/fea_side_stress.png" target="_blank"><img src="../images/hapticbow/fea_side_stress.png" alt="Von Mises stress plot under the sideways load: the bow and grip stay near zero, with stress along the arm peaking at 6.69 MPa next to the pitch pivot"></a><figcaption>Sideways load: von Mises stress (max 6.69 MPa)</figcaption></figure>
-<figure><a href="../images/hapticbow/fea_up_displacement.png" target="_blank"><img src="../images/hapticbow/fea_up_displacement.png" alt="Displacement plot under a 10 N upward load at the grip: zero at the pitch pivot, about 2 mm at the grip, and a maximum of 3.39 mm at the tip of the upper limb"></a><figcaption>Upward load: displacement (max 3.39 mm)</figcaption></figure>
-<figure><a href="../images/hapticbow/fea_up_stress.png" target="_blank"><img src="../images/hapticbow/fea_up_stress.png" alt="Von Mises stress plot under the upward load: low stress along the arm, peaking at 5.45 MPa at the edge of the pitch pivot hole"></a><figcaption>Upward load: von Mises stress (max 5.45 MPa)</figcaption></figure>
+<figure><a href="../images/hapticbow/fea_up_displacement.png" target="_blank"><img src="../images/hapticbow/fea_up_displacement.png" alt="Displacement plot under a 10 N vertical load at the grip: zero at the pitch pivot, about 2 mm at the grip, and a maximum of 3.39 mm at the tip of the upper limb"></a><figcaption>Vertical load: displacement (max 3.39 mm)</figcaption></figure>
+<figure><a href="../images/hapticbow/fea_up_stress.png" target="_blank"><img src="../images/hapticbow/fea_up_stress.png" alt="Von Mises stress plot under the vertical load: low stress along the arm, peaking at 5.45 MPa at the edge of the pitch pivot hole"></a><figcaption>Vertical load: von Mises stress (max 5.45 MPa)</figcaption></figure>
 </div>
 <ul class="contrib" style="margin-top:24px">
 <li><b>Sideways load:</b> the bow moved up to 7.56 mm, most at the middle of the riser. Nearly all of that motion
 comes from the arm bending sideways; the bow and grip themselves barely deform. Stress peaks at 6.69 MPa where the arm
 meets the pitch sector, next to the pivot, and stays low everywhere else.</li>
-<li><b>Upward load:</b> the grip moved about 2 mm, and the limb tips up to 3.39 mm as the whole bow tipped on the end
+<li><b>Vertical load:</b> the grip moved about 2 mm, and the limb tips up to 3.39 mm as the whole bow tipped on the end
 of the arm. Stress peaks at 5.45 MPa at the edge of the pivot hole.</li>
-<li><b>What it means:</b> in both cases the peak stress is well below the strength of printed PLA, so the parts are not
-at risk of breaking under normal handling. The limit is stiffness. The same 10 N moves the bow more than twice as far
-sideways as upward, because the arm is only 15 mm wide side to side but 30 mm tall. A deeper section or a rib along
+<li><b>Safety factor:</b> based on the assigned material yield strengths, the minimum predicted safety factor was 4.03
+for sideways bending and 4.95 for vertical bending, so the parts are not at risk of yielding under normal handling.</li>
+<li><b>What it means:</b> the limit is stiffness rather than strength. The same 10 N moves the bow more than twice as
+far sideways as vertically, because the arm is only 15 mm wide side to side but 30 mm tall. A deeper section or a rib along
 the side of the arm would reduce how much the grip gives when a player aims.</li>
 </ul>
 </section>
