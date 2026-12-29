@@ -84,7 +84,32 @@ toward rest after release. A sleeve bearing on the upper pulley reduces friction
 </section>
 
 <section class="section">
-<h2>03 — Sensing &amp; Control</h2>
+<h2>03 — Structural Analysis</h2>
+<p>The grip sits at the end of a long printed arm, so I ran a static stress simulation in Fusion 360 to check how the bow, grip, arm
+and pitch sector hold up when a player handles the grip. The pitch sector was held at its pivot, and I applied a 10 N
+load at the grip in two directions: sideways, as when a player swings the bow to aim, and upward. Deformation in the
+figures is shown at 2× scale.</p>
+<div class="pair cad two">
+<figure><a href="../images/hapticbow/fea_side_displacement.png" target="_blank"><img src="../images/hapticbow/fea_side_displacement.png" alt="Displacement plot under a 10 N sideways load at the grip: zero at the pitch pivot, rising along the arm to a maximum of 7.56 mm at the middle of the bow riser"></a><figcaption>Sideways load: displacement (max 7.56 mm)</figcaption></figure>
+<figure><a href="../images/hapticbow/fea_side_stress.png" target="_blank"><img src="../images/hapticbow/fea_side_stress.png" alt="Von Mises stress plot under the sideways load: the bow and grip stay near zero, with stress along the arm peaking at 6.69 MPa next to the pitch pivot"></a><figcaption>Sideways load: von Mises stress (max 6.69 MPa)</figcaption></figure>
+<figure><a href="../images/hapticbow/fea_up_displacement.png" target="_blank"><img src="../images/hapticbow/fea_up_displacement.png" alt="Displacement plot under a 10 N upward load at the grip: zero at the pitch pivot, about 2 mm at the grip, and a maximum of 3.39 mm at the tip of the upper limb"></a><figcaption>Upward load: displacement (max 3.39 mm)</figcaption></figure>
+<figure><a href="../images/hapticbow/fea_up_stress.png" target="_blank"><img src="../images/hapticbow/fea_up_stress.png" alt="Von Mises stress plot under the upward load: low stress along the arm, peaking at 5.45 MPa at the edge of the pitch pivot hole"></a><figcaption>Upward load: von Mises stress (max 5.45 MPa)</figcaption></figure>
+</div>
+<ul class="contrib" style="margin-top:24px">
+<li><b>Sideways load:</b> the bow moved up to 7.56 mm, most at the middle of the riser. Nearly all of that motion
+comes from the arm bending sideways; the bow and grip themselves barely deform. Stress peaks at 6.69 MPa where the arm
+meets the pitch sector, next to the pivot, and stays low everywhere else.</li>
+<li><b>Upward load:</b> the grip moved about 2 mm, and the limb tips up to 3.39 mm as the whole bow tipped on the end
+of the arm. Stress peaks at 5.45 MPa at the edge of the pivot hole.</li>
+<li><b>What it means:</b> in both cases the peak stress is well below the strength of printed PLA, so the parts are not
+at risk of breaking under normal handling. The limit is stiffness. The same 10 N moves the bow more than twice as far
+sideways as upward, because the arm is only 15 mm wide side to side but 30 mm tall. A deeper section or a rib along
+the side of the arm would reduce how much the grip gives when a player aims.</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>04 — Sensing &amp; Control</h2>
 <p>Yaw and pitch angles come from the DYNAMIXEL encoders, calibrated against known grip orientations and zeroed at a
 neutral pose at the start of each session. The bowstring position is measured by a magnetoresistive (MR) sensor on a
 Hapkit board. Two Python bridges stream these measurements to Unity, and send guidance commands back to the motors.</p>
@@ -112,7 +137,7 @@ smoothly. Our first linear trajectory felt abrupt, which is why we switched.</li
 </section>
 
 <section class="section">
-<h2>04 — Demo</h2>
+<h2>05 — Demo</h2>
 <p>Three trials in one take: a fixed target, a moving target without haptic cues, and a moving target with haptic
 cues. Jump straight to a trial below.</p>
 <video class="media" id="demo" src="../images/hapticbow/bow_demo.mp4" poster="../images/hapticbow/bow_demo_poster.jpg" controls preload="metadata" playsinline></video>
@@ -134,7 +159,7 @@ cues. Jump straight to a trial below.</p>
 </section>
 
 <section class="section">
-<h2>05 — The Game</h2>
+<h2>06 — The Game</h2>
 <p>The Unity game shows the bow in first person, with the draw strength and arrow speed updating live as the string is
 pulled. Arrows fly under Unity's physics engine, and hits are scored from 10 points at the center to 1 at the outer ring.
 The moving target sweeps side to side with a 2.1 m amplitude and a 14 s period. Every trial logs the handle trajectory,
@@ -143,7 +168,7 @@ motor activity, release events and shot outcome for analysis.</p>
 </section>
 
 <section class="section">
-<h2>06 — User Study Results</h2>
+<h2>07 — User Study Results</h2>
 <p><b>Accuracy did not improve.</b> Mean shot scores were 6.53 with no cues, 5.53 at 1° and 6.23 at 5°, with 27, 26 and 28
 hits out of 30. These differences were not statistically significant.</p>
 <p><b>The 1° cues changed how players moved.</b> All ten participants moved the handle more in the last second before release
@@ -168,7 +193,7 @@ on that and resisted the cues.</p>
 </section>
 
 <section class="section">
-<h2>07 — My Contribution</h2>
+<h2>08 — My Contribution</h2>
 <ul class="contrib">
 <li><b>Team lead:</b> I led our team of three from the first brainstorming sessions onward, and helped shape the
 project idea.</li>
@@ -181,7 +206,7 @@ connect them.</li>
 </section>
 
 <section class="section reflection">
-<h2>08 — Reflection &amp; Next Steps</h2>
+<h2>09 — Reflection &amp; Next Steps</h2>
 <p>Choosing the yaw motor took us three tries, because it had to do two things at once: the grip had to turn
 easily when the player aimed on their own, and the motor still had to deliver a directional cue the player could
 feel through the grip. We started with the RF-370, but in our setup it was too weak to produce noticeable aiming
